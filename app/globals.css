@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #050816;
+  --color-foreground: #ffffff;
+  --color-primary: #A3FF12;
+  --color-secondary: #00E5FF;
+  --color-card: #0F172A;
+  --color-accent: #7C3AED;
+  --color-muted: #94A3B8;
+  
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #050816;
+  --foreground: #ffffff;
+  --primary: #A3FF12;
+  --secondary: #00E5FF;
+  --card: #0F172A;
+  --accent: #7C3AED;
+  --muted: #94A3B8;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0, 229, 255, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(163, 255, 18, 0.01) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Glassmorphism elements */
+.glassmorphism {
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glassmorphism-dark {
+  background: rgba(5, 8, 22, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Glow effects & micro-interactions */
+.glow-primary {
+  box-shadow: 0 0 25px rgba(163, 255, 18, 0.15);
+}
+
+.glow-secondary {
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.15);
+}
+
+.glow-accent {
+  box-shadow: 0 0 25px rgba(124, 58, 237, 0.15);
+}
+
+.glow-text-primary {
+  text-shadow: 0 0 12px rgba(163, 255, 18, 0.4);
+}
+
+.glow-text-secondary {
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+}
+
+.glow-text-accent {
+  text-shadow: 0 0 12px rgba(124, 58, 237, 0.4);
+}
+
+.glow-border-hover {
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.glow-border-hover:hover {
+  border-color: rgba(163, 255, 18, 0.3);
+  box-shadow: 0 0 30px rgba(163, 255, 18, 0.08);
+}
+
+.glow-border-hover-secondary:hover {
+  border-color: rgba(0, 229, 255, 0.3);
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.08);
+}
+
+.glow-border-hover-accent:hover {
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.08);
+}
+
+/* Dot grid backdrop pattern */
+.bg-grid-pattern {
+  background-size: 50px 50px;
+  background-image: 
+    radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050816;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0F172A;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7C3AED;
+}
+
+/* Smooth range slider track */
+input[type="range"] {
+  accent-color: #A3FF12;
+}
+
+/* Animation utilities */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s infinite ease-in-out;
+}
+
+/* Custom grid mesh animation */
+.bg-mesh-glow {
+  filter: blur(120px);
+  pointer-events: none;
 }
