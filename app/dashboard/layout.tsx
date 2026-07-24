@@ -20,7 +20,9 @@ import {
   MessageSquare,
   Send,
   Sparkles,
-  ArrowDown
+  ArrowDown,
+  Users,
+  PlayCircle
 } from 'lucide-react';
 
 interface SidebarItem {
@@ -44,41 +46,45 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { role: 'assistant', content: 'Hello! I am your EduForesight AI Decision Assistant. Ask me questions about student risks, comparisons, causal chains, or policies.' }
   ]);
 
-  const navigation: SidebarItem[] = [
-    { 
-      name: 'Overview', 
-      href: '/dashboard', 
-      icon: LayoutDashboard,
-      color: 'text-primary'
-    },
-    { 
-      name: 'Counterfactual Analysis', 
-      href: '/dashboard/counterfactual', 
-      icon: Sliders,
-      badge: 'Hero',
-      color: 'text-primary'
-    },
-    { 
-      name: 'Failure Chain Breaker', 
-      href: '/dashboard/chain-breaker', 
-      icon: GitFork,
-      badge: 'Causal',
-      color: 'text-secondary'
-    },
-    { 
-      name: 'Silent Student Detector', 
-      href: '/dashboard/silent-detector', 
-      icon: EyeOff,
-      badge: 'Soft Warning',
-      color: 'text-accent'
-    },
-    { 
-      name: 'Policy Lab Simulation', 
-      href: '/dashboard/policy-lab', 
-      icon: BarChart3,
-      color: 'text-yellow-400'
-    },
-  ];
+  // Dynamic role determination
+  let currentRole = 'admin';
+  if (pathname.startsWith('/dashboard/student')) currentRole = 'student';
+  else if (pathname.startsWith('/dashboard/faculty')) currentRole = 'faculty';
+  else if (pathname.startsWith('/dashboard/counselor')) currentRole = 'counselor';
+  else if (pathname.startsWith('/dashboard/policy')) currentRole = 'policy';
+  else if (pathname.startsWith('/dashboard/admin')) currentRole = 'admin';
+
+  let navigation: SidebarItem[] = [];
+
+  if (currentRole === 'student') {
+    navigation = [
+      { name: 'Student Overview', href: '/dashboard/student', icon: LayoutDashboard, color: 'text-primary' },
+    ];
+  } else if (currentRole === 'faculty') {
+    navigation = [
+      { name: 'Faculty Classroom', href: '/dashboard/faculty', icon: LayoutDashboard, color: 'text-primary' },
+    ];
+  } else if (currentRole === 'counselor') {
+    navigation = [
+      { name: 'Counseling Interventions', href: '/dashboard/counselor', icon: LayoutDashboard, color: 'text-primary' },
+      { name: 'Decision Replay', href: '/dashboard/decision-replay', icon: PlayCircle, badge: 'Sim', color: 'text-accent' },
+    ];
+  } else if (currentRole === 'policy') {
+    navigation = [
+      { name: 'Policy Intelligence', href: '/dashboard/policy', icon: BarChart3, color: 'text-yellow-400' },
+      { name: 'Decision Replay', href: '/dashboard/decision-replay', icon: PlayCircle, badge: 'Sim', color: 'text-accent' },
+    ];
+  } else {
+    // Admin (default warning systems)
+    navigation = [
+      { name: 'Overview', href: '/dashboard/admin', icon: LayoutDashboard, color: 'text-primary' },
+      { name: 'Counterfactual Analysis', href: '/dashboard/counterfactual', icon: Sliders, badge: 'Hero', color: 'text-primary' },
+      { name: 'Failure Chain Breaker', href: '/dashboard/chain-breaker', icon: GitFork, badge: 'Causal', color: 'text-secondary' },
+      { name: 'Silent Student Detector', href: '/dashboard/silent-detector', icon: EyeOff, badge: 'Soft Warning', color: 'text-accent' },
+      { name: 'Policy Lab Simulation', href: '/dashboard/policy', icon: BarChart3, color: 'text-yellow-400' },
+      { name: 'AI Decision Replay', href: '/dashboard/decision-replay', icon: PlayCircle, badge: 'Flagship', color: 'text-accent' },
+    ];
+  }
 
   const handleSend = (text: string) => {
     if (!text.trim()) return;
@@ -132,14 +138,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </Link>
           </div>
 
-          {/* Back to Home Link */}
-          <Link 
-            href="/" 
-            className="flex items-center gap-2 text-xs font-semibold text-muted hover:text-white transition-colors py-1 px-2.5 rounded-lg bg-white/5 border border-white/5 w-fit"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Back to Website
-          </Link>
+          {/* Back Links */}
+          <div className="flex flex-col gap-2">
+            <Link 
+              href="/" 
+              className="flex items-center gap-2 text-xs font-semibold text-muted hover:text-white transition-colors py-1.5 px-2.5 rounded-lg bg-white/5 border border-white/5 w-fit"
+            >
+              <ArrowLeft className="w-3 h-3" />
+              Back to Website
+            </Link>
+
+            <Link 
+              href="/roles" 
+              className="flex items-center gap-2 text-xs font-bold text-primary hover:text-white transition-colors py-1.5 px-2.5 rounded-lg bg-primary/10 border border-primary/20 w-fit"
+            >
+              <Users className="w-3.5 h-3.5 text-primary" />
+              Change User Role
+            </Link>
+          </div>
 
           {/* Navigation Links */}
           <nav className="space-y-1.5 pt-4">
@@ -232,14 +248,25 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             className="lg:hidden fixed inset-0 top-16 bg-[#050816] z-20 flex flex-col p-6 justify-between border-r border-white/5"
           >
             <div className="space-y-6">
-              <Link 
-                href="/" 
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 text-xs font-semibold text-muted py-1 px-2.5 rounded-lg bg-white/5 border border-white/5 w-fit"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                Back to Website
-              </Link>
+              <div className="flex flex-col gap-2">
+                <Link 
+                  href="/" 
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 text-xs font-semibold text-muted py-1.5 px-2.5 rounded-lg bg-white/5 border border-white/5 w-fit"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Back to Website
+                </Link>
+
+                <Link 
+                  href="/roles" 
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 text-xs font-bold text-primary py-1.5 px-2.5 rounded-lg bg-primary/10 border border-primary/20 w-fit"
+                >
+                  <Users className="w-3.5 h-3.5 text-primary" />
+                  Change User Role
+                </Link>
+              </div>
 
               <nav className="space-y-1.5">
                 {navigation.map((item) => {
@@ -281,51 +308,53 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </AnimatePresence>
 
       {/* DASHBOARD CONTENT BODY */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto lg:h-full pt-16 lg:pt-0 relative">
+      <div className="flex-1 flex flex-col min-w-0 lg:h-full pt-16 lg:pt-0 relative">
         
         {/* HEADER TOP BAR */}
-        <header className="hidden lg:flex h-16 border-b border-white/5 px-8 justify-between items-center flex-shrink-0 bg-[#050816]/40 backdrop-blur-md relative z-10">
-          
-          {/* Dashboard Title or path summary */}
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-muted font-medium">Platform Console</span>
-            <span className="text-muted text-xs">/</span>
-            <span className="text-xs font-semibold text-white capitalize">
-              {pathname === '/dashboard' ? 'Overview' : pathname.split('/').pop()?.replace('-', ' ')}
-            </span>
-          </div>
-
-          {/* Quick Actions / Notifications / Search */}
-          <div className="flex items-center gap-6">
+        {pathname !== '/dashboard/decision-replay' && (
+          <header className="hidden lg:flex h-16 border-b border-white/5 px-8 justify-between items-center flex-shrink-0 bg-[#050816]/40 backdrop-blur-md relative z-10">
             
-            {/* Mock Search */}
-            <div className="relative w-64">
-              <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
-              <input 
-                type="text" 
-                placeholder="Search students, indicators..." 
-                disabled
-                className="w-full bg-white/5 border border-white/5 rounded-full py-1.5 pl-9 pr-4 text-xs focus:outline-none placeholder-slate-500 cursor-not-allowed text-white"
-              />
+            {/* Dashboard Title or path summary */}
+            <div className="flex items-center gap-3">
+              <span className="text-xs text-muted font-medium">Platform Console</span>
+              <span className="text-muted text-xs">/</span>
+              <span className="text-xs font-semibold text-white capitalize">
+                {pathname === '/dashboard' ? 'Overview' : pathname.split('/').pop()?.replace('-', ' ')}
+              </span>
             </div>
 
-            {/* Mock Notifications */}
-            <div className="relative cursor-pointer hover:text-primary transition-colors p-1 rounded-lg bg-white/5 border border-white/5">
-              <Bell className="w-4 h-4 text-slate-400" />
-              <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-red-500 rounded-full" />
-            </div>
+            {/* Quick Actions / Notifications / Search */}
+            <div className="flex items-center gap-6">
+              
+              {/* Mock Search */}
+              <div className="relative w-64">
+                <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
+                <input 
+                  type="text" 
+                  placeholder="Search students, indicators..." 
+                  disabled
+                  className="w-full bg-white/5 border border-white/5 rounded-full py-1.5 pl-9 pr-4 text-xs focus:outline-none placeholder-slate-500 cursor-not-allowed text-white"
+                />
+              </div>
 
-            <div className="h-6 w-[1px] bg-white/5" />
+              {/* Mock Notifications */}
+              <div className="relative cursor-pointer hover:text-primary transition-colors p-1 rounded-lg bg-white/5 border border-white/5">
+                <Bell className="w-4 h-4 text-slate-400" />
+                <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-red-500 rounded-full" />
+              </div>
 
-            <div className="text-xs font-semibold text-muted bg-[#050816] px-3 py-1.5 border border-white/5 rounded-lg flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              System Status: Synced
+              <div className="h-6 w-[1px] bg-white/5" />
+
+              <div className="text-xs font-semibold text-muted bg-[#050816] px-3 py-1.5 border border-white/5 rounded-lg flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                System Status: Synced
+              </div>
             </div>
-          </div>
-        </header>
+          </header>
+        )}
 
         {/* PAGE INJECTOR */}
-        <main className="flex-1 p-6 md:p-8 relative z-0 overflow-y-auto">
+        <main className={`flex-1 relative z-0 ${pathname === '/dashboard/decision-replay' ? 'p-0 overflow-hidden' : 'p-6 md:p-8 overflow-y-auto'}`}>
           {children}
         </main>
 

@@ -83,7 +83,7 @@ export default function LandingPage() {
 
         <div className="flex items-center gap-4">
           <Link 
-            href="/dashboard" 
+            href="/roles" 
             className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-black font-bold text-sm transition-all duration-300 hover:shadow-lg hover:shadow-primary/30 glow-primary cursor-pointer hover:scale-[1.02]"
           >
             Launch Platform
@@ -141,7 +141,7 @@ export default function LandingPage() {
             className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4"
           >
             <Link
-              href="/dashboard"
+              href="/roles"
               className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-primary to-secondary text-black font-extrabold text-base transition-all duration-300 hover:shadow-xl hover:shadow-secondary/25 cursor-pointer hover:scale-[1.02]"
             >
               Access Admin Console

@@ -452,6 +452,113 @@ export default function DashboardOverview() {
 
       </div>
 
+      {/* UNIVERSITY HEALTH & OPERATIONAL INTELLIGENCE */}
+      <div className="glassmorphism p-6 rounded-xl border-white/5 space-y-6">
+        <div>
+          <h3 className="text-lg font-bold text-white">University Health & Operational Intelligence</h3>
+          <p className="text-xs text-muted">Comparative rankings, department comparisons, budget ledgers, and institutional performance metrics.</p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          {/* Circular health gauge & faculty utilization */}
+          <div className="p-5 bg-white/[0.02] border border-white/5 rounded-xl flex flex-col justify-between space-y-4">
+            <div className="flex items-center gap-4">
+              <div className="relative w-18 h-18 flex items-center justify-center flex-shrink-0">
+                <svg className="w-full h-full transform -rotate-90">
+                  <circle cx="36" cy="36" r="30" stroke="rgba(255,255,255,0.03)" strokeWidth="5.5" fill="transparent" />
+                  <circle 
+                    cx="36" cy="36" r="30" 
+                    stroke="#A3FF12" strokeWidth="6" fill="transparent"
+                    strokeDasharray={2 * Math.PI * 30}
+                    strokeDashoffset={2 * Math.PI * 30 * (1 - Math.max(50, 100 - avgRisk) / 100)}
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span className="absolute text-sm font-black text-white">{Math.max(50, 100 - avgRisk)}%</span>
+              </div>
+              <div>
+                <span className="text-[10px] text-slate-400 font-bold uppercase block">University Health Index</span>
+                <span className="text-xs text-slate-200 font-bold block mt-0.5">Campus Persistence standing</span>
+                <span className="text-[10px] text-primary font-bold">Stable Range</span>
+              </div>
+            </div>
+
+            <div className="space-y-2 pt-2 border-t border-white/5">
+              <div className="flex justify-between text-xs font-semibold">
+                <span className="text-slate-400">Faculty Utilization Index</span>
+                <span className="text-white font-bold">78%</span>
+              </div>
+              <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div className="h-full bg-secondary" style={{ width: '78%' }} />
+              </div>
+              <span className="text-[9px] text-slate-500 block">Average student-to-advisor meeting hours logged this term.</span>
+            </div>
+          </div>
+
+          {/* Department Rankings Table */}
+          <div className="p-5 bg-white/[0.02] border border-white/5 rounded-xl space-y-3">
+            <div>
+              <span className="text-[10px] text-slate-400 font-bold uppercase block">Department Health Rankings</span>
+              <span className="text-[9px] text-slate-500">Sorted by percentage of stable/enrolled students</span>
+            </div>
+
+            <div className="overflow-y-auto max-h-[140px] pr-1">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="border-b border-white/5 text-slate-500 text-[10px] font-bold uppercase">
+                    <th className="pb-1.5">Rank & Dept</th>
+                    <th className="pb-1.5 text-right">Stable Ratio</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {Object.entries(deptMap).map(([name, counts], idx) => {
+                    const total = counts.stable + counts.atRisk + counts.critical;
+                    const stableRatio = total > 0 ? Math.round((counts.stable / total) * 100) : 0;
+                    const cleanName = name.replace(' Administration', '').replace(' Engineering', '');
+                    
+                    return (
+                      <tr key={name} className="py-2.5">
+                        <td className="py-1.5 font-semibold text-slate-200 flex items-center gap-1.5">
+                          <span className="text-[10px] font-black text-slate-500">#{idx + 1}</span>
+                          {cleanName}
+                        </td>
+                        <td className="py-1.5 text-right font-bold text-white">{stableRatio}%</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Budget Allocation Ledger */}
+          <div className="p-5 bg-white/[0.02] border border-white/5 rounded-xl space-y-3">
+            <div>
+              <span className="text-[10px] text-slate-400 font-bold uppercase block">Operational Budget Allocation</span>
+              <span className="text-[9px] text-slate-500">Intervention programs funding metrics</span>
+            </div>
+
+            <div className="space-y-2 text-xs">
+              <div className="flex justify-between items-center py-1 border-b border-white/5">
+                <span className="text-slate-400">CS Scholarship Funding:</span>
+                <span className="font-bold text-white">$150,000</span>
+              </div>
+              <div className="flex justify-between items-center py-1 border-b border-white/5">
+                <span className="text-slate-400">Transit Shuttle Subsidies:</span>
+                <span className="font-bold text-white">$40,000</span>
+              </div>
+              <div className="flex justify-between items-center py-1">
+                <span className="text-slate-400">Counseling Operations:</span>
+                <span className="font-bold text-white">$60,000</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
       {/* STUDENT DIRECTORY SECTION */}
       <div className="glassmorphism p-6 rounded-xl border-white/5 space-y-6">
         
